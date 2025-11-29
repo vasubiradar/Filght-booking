@@ -1,10 +1,11 @@
 import React, { useState, useEffect } from "react";
-import { useParams } from "react-router-dom"; // To get the flightId from URL
+import { useParams, useNavigate } from "react-router-dom"; // Import useNavigate
 import BookingService from "./BookingService"; // Import the BookingService
 import "./bookingform.css"; // Add your CSS
 
 const FlightBookingForm = () => {
   const { flightId } = useParams(); // Get the flightId from URL
+  const navigate = useNavigate(); // Initialize navigate function
   const [userId, setUserId] = useState(null);
   const [passengerName, setPassengerName] = useState("");
   const [email, setEmail] = useState("");
@@ -14,7 +15,7 @@ const FlightBookingForm = () => {
 
   useEffect(() => {
     const user = localStorage.getItem("userId"); // Retrieve user ID from localStorage
-    setUserId(user); 
+    setUserId(user);
 
     // Fetch flight details based on flightId
     fetch(`http://localhost:8900/flights/${flightId}`)
@@ -45,7 +46,7 @@ const FlightBookingForm = () => {
     BookingService.addBooking(booking)
       .then((response) => {
         alert("Booking confirmed!");
-        // Redirect to a success page or reset form here
+        navigate(`/profile/${userId}`); // Redirect to the user's profile page using their userId
       })
       .catch((error) => console.error("Error booking the flight:", error));
   };

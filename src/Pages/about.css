@@ -5,7 +5,7 @@
 
 /* Header Section with dynamic background and jumbotron */
 .about-header {
-    background: url('https://images.pexels.com/photos/1004584/pexels-photo-1004584.jpeg') no-repeat center center/cover;
+    background: url('https://media.istockphoto.com/id/177440807/photo/doctor-with-test-tube.jpg?s=612x612&w=0&k=20&c=B0ALtqCg0G_4E7D8Flvlo8pazkZuz087kCfl5l_mE7c=') no-repeat center center/cover;
     height: 80vh;
     display: flex;
     justify-content: center;

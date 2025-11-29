@@ -2,7 +2,7 @@ import React, { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import UserService from "./UserService";
 import BookingService from "./BookingService";
-import FlightService from "./FlightService"; // Import the flight service
+import FlightService from "./FlightService";
 import "./profile.css";
 
 const Profile = () => {
@@ -16,12 +16,10 @@ const Profile = () => {
 
   useEffect(() => {
     if (userId) {
-      // Fetch user profile details
       UserService.getUserById(userId)
         .then((response) => setUserProfile(response.data))
         .catch(() => setUserProfile(null));
 
-      // Fetch bookings based on userId
       BookingService.getBookingsByUserId(userId)
         .then((response) => setUserBookings(response.data))
         .catch(() => setUserBookings([]));
@@ -34,14 +32,13 @@ const Profile = () => {
   };
 
   const handleGenerateTicket = (booking) => {
-    // Fetch flight details for the current booking's flightId
     FlightService.getFlightById(booking.flightId)
       .then((response) => {
         const flight = response.data;
         const ticket = {
           flightNumber: booking.flightId,
           departure: flight.departure,
-          arrival: flight.destination,  // assuming destination is the arrival city
+          arrival: flight.destination,
           departureTime: flight.departureTime,
           arrivalTime: flight.arrivalTime,
           status: booking.status,
@@ -51,22 +48,17 @@ const Profile = () => {
           totalPrice: booking.totalPrice,
           bookingDate: booking.bookingDate,
         };
-        setTicketDetails(ticket); // Set the ticket details to be displayed
-        setShowTicket(true); // Show the ticket
+        setTicketDetails(ticket);
+        setShowTicket(true);
       })
-      .catch(() => {
-        // Handle error if flight details are not found
-        alert("Unable to fetch flight details.");
-      });
+      .catch(() => alert("Unable to fetch flight details."));
   };
 
   return (
     <div className="profile-page-container">
       <div className="jumbotron">
         <h1 className="profile-heading">Welcome to Your Profile, {username}!</h1>
-        <p className="profile-subtitle">
-          Explore your personal details and view your flight booking information.
-        </p>
+        <p className="profile-subtitle">Explore your personal details and view your flight booking information.</p>
       </div>
 
       <div className="profile-content">
@@ -91,10 +83,7 @@ const Profile = () => {
                 <p><strong>Flight Number:</strong> {booking.flightId}</p>
                 <p><strong>Seats Booked:</strong> {booking.seatCount}</p>
                 <p><strong>Total Price:</strong> ${booking.totalPrice}</p>
-                <button
-                  onClick={() => handleGenerateTicket(booking)}
-                  className="generate-ticket-btn"
-                >
+                <button onClick={() => handleGenerateTicket(booking)} className="generate-ticket-btn">
                   Generate Ticket
                 </button>
               </div>
@@ -111,11 +100,11 @@ const Profile = () => {
         <div className="ticket-modal">
           <div className="ticket-container">
             <div className="ticket-header">
-            <img
-          src="https://media.istockphoto.com/id/1258141375/vector/plane-travel-icon-air-travel-around-the-world-flying-around-the-world-travel-agency-logo.jpg?s=612x612&w=0&k=20&c=QaZk5NDYsdfKd_7iUNAe3CImkcwlzyaibpMuYIteeWY="
-          alt="Airplane Logo"
-          className="airplane-logo"
-        />
+              <img
+                src="https://media.istockphoto.com/id/1258141375/vector/plane-travel-icon-air-travel-around-the-world-flying-around-the-world-travel-agency-logo.jpg?s=612x612&w=0&k=20&c=QaZk5NDYsdfKd_7iUNAe3CImkcwlzyaibpMuYIteeWY="
+                alt="Airplane Logo"
+                className="airplane-logo"
+              />
               <h2 className="company-name">Flight Booking Company</h2>
             </div>
             <div className="ticket-body">

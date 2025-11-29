@@ -1,21 +1,24 @@
-// UserService.js
-import axios from 'axios';
+import axios from "axios";
 
-const API_URL = 'http://localhost:8900/users';  // Replace with your API endpoint
+const USER_REST_API_URL = "http://localhost:8900/users";
 
-// Fetch all users
-const getUsers = () => {
-  return axios.get(API_URL);
-};
+class UserService {
+  getUsers() {
+    return axios.get(USER_REST_API_URL);
+  }
 
-// Fetch a user by their ID
-const getUserById = (userId) => {
-  return axios.get(`${API_URL}/${userId}`);
-};
+  addUser(user) {
+    return axios.post(USER_REST_API_URL, user);
+  }
 
-export default {
-  getUsers,
-  getUserById,
-};
+  findUserByEmail(email) {
+    return axios.get(`${USER_REST_API_URL}/email/${email}`);
+  }
 
+  // Fetch user by ID
+  getUserById(userId) {
+    return axios.get(`${USER_REST_API_URL}/${userId}`);
+  }
+}
 
+export default new UserService();
